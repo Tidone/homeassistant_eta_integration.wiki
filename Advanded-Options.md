@@ -9,7 +9,7 @@ Currently the only option is a checkbox regarding the handling of decimal places
 
 #### Handle decimal places of writable sensor values even if the ETA API says otherwise
 
-Checking this box will allow you to increase the number of decimal places of writable sensors to the maximum available.
+Checking this box will allow you to increase the number of decimal places of writable sensors to the maximum.
 
 Some background info:\
 When writing a value via the ETA API, it has to be transformed into a format, which the ETA understands. To do this the ETA API defines the fields `scale_factor` and `dec_places` for every sensor.
