@@ -16,7 +16,7 @@ It has an additional boolean argument, `Force decimals`, which can be set to ign
 1. Open Home Assistant
 1. Go to `Developer tools` -> `Actions` on top
 1. Select the `Eta Sensors: Set value` service
-1. Enter the numeric part of the endpoint URI (e.g. `/40/10021/0/0/12080`, which should be the On/Off button)
+1. Enter the numeric part of the endpoint URI (e.g. `/40/10021/0/0/12080`, which should represent the On/Off button of the ETA unit)
 1. Enter the value you want to write (e.g. `1803` to turn on the heating unit)
 1. Some endpoints, such as the heating windows, require a begin and end time in addition to the value
     - These values have to be specified in 15 minute increments since midnight!
