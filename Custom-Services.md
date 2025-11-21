@@ -1,11 +1,17 @@
-## Set Value Service
+# Set Value Service
 
 This integration implements a custom service to write values to ETA endpoints.
 
-**Attention**: This service is very low-level and does not respect the `scaleFactor` and other attributes of the endpoints! You have to calculate the correct value yourself!
-E.g. If an endpoint has a scaleFactor of 10 and you want set the value 55, you have to write 550 to the endpoint.
+**Attention**: This service is very low-level and does not respect the `scale_factor` and other attributes of the endpoints! You have to calculate the correct value yourself!
+E.g. If an endpoint has a scale_factor of 10 and you want set the value 55, you have to write 550 to the endpoint.
 
-## Testing a Service
+# Set Scaled Value Service
+
+This service can be used to set a value to a writable sensor. In contrast to the `Set Value` service, this service operates on the writable sensors, and not on the actual low-level urls. It also automatically applies the `scale_factor` and `dec_places` attributes before writing the value to the ETA unit.
+
+It has an additional boolean argument, `Force decimals`, which can be set to ignore the `dec_places` attribute and force the API to write the actual value to the ETA unit. Use this if the ETA API provides wrong values for `dec_places`, i.e. if it says an endpoint only supports whole numbers when in reality is also supports decimal numbers.
+
+# Testing a Service
 
 1. Open Home Assistant
 1. Go to `Developer tools` -> `Actions` on top
