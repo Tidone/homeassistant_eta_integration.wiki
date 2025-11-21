@@ -5,9 +5,9 @@ Currently the only option is a selector to select which writable sensors should 
 
 <img width="610" height="374" alt="Bildschirmfoto zu 2025-11-21 18-34-25" src="https://github.com/user-attachments/assets/8d41d5f1-d0e8-4930-9655-981a67ce2eb6" />
 
-### Options
+# Options
 
-#### Handle decimal places for these writable sensor values
+## Handle decimal places for these writable sensor values
 
 Here you can select the writable sensors for which you want to increase the number of decimal places to the maximum.
 
