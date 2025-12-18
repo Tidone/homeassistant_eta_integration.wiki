@@ -1,6 +1,6 @@
 Here you can find some frequently asked questions.
 
-## `Unkown error occured` in Step 1 when setting up or configuring the integration
+# `Unkown error occured` in Step 1 when setting up or configuring the integration
 This error most likely occurs because you are using a proxy (nginx, Cloudflare, ...) to connect to Home Assistant.
 This proxy aborts the connection when it takes too long to complete, which is the case when the integration is set up.
 
