@@ -11,6 +11,18 @@ This service can be used to set a value to a writable sensor. In contrast to the
 
 It has an additional boolean argument, `Force decimals`, which can be set to ignore the `dec_places` attribute and force the API to write the actual value to the ETA unit. Use this if the ETA API provides wrong values for `dec_places`, i.e. if it says an endpoint only supports whole numbers when in reality is also supports decimal numbers.
 
+# Update Timeslot Service
+
+This service can be used to update the begin and end times of timeslot endpoints. To enable this service the timeslot sensors have to be added to the list of writable sensors first!
+
+If you don't see any timeslot endpoints in your list of possible writable sensors, you have to enable the checkmark to update the list of sensors when configuring the integration.
+
+# Update Timeslot and its Temperature Service
+
+This service is the same as the [Update Timeslot Service](https://github.com/Tidone/homeassistant_eta_integration/wiki/Custom-Services#update-timeslot-service) but it has an extra temperature field to set the target temperature within the timeslot (e.g. target temperature for water heating timeslot).
+
+This service is also only enabled if the respective sensors have been added to the list of writable sensors.
+
 # Testing a Service
 
 1. Open Home Assistant
