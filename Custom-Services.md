@@ -19,7 +19,7 @@ If you don't see any timeslot endpoints in your list of possible writable sensor
 
 # Update Timeslot and its Temperature Service
 
-This service is the same as the [Update Timeslot Service](https://github.com/Tidone/homeassistant_eta_integration/wiki/Custom-Services#update-timeslot-service) but it has an extra temperature field to set the target temperature within the timeslot (e.g. target temperature for water heating timeslot).
+This service is the same as the [Update Timeslot Service](https://github.com/Tidone/homeassistant_eta_integration/wiki/Custom-Services#update-timeslot-service) but it has an extra temperature field to set the target temperature within the timeslot (e.g. target temperature for water heating timeslots).
 
 This service is also only enabled if the respective sensors have been added to the list of writable sensors.
 
