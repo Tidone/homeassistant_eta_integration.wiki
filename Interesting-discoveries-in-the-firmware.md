@@ -1,6 +1,6 @@
 On this page I want to summarize some of the discoveries I found during reverse-engineering the ETA firmware.
 
-## Firmware File
+# Firmware File
 
 You can download the ETA update file (*.eta or *.etax) on the meinEta page.
 
@@ -13,15 +13,15 @@ The update process will then copy and extract the update files to the local mtd 
 
 **Note:** The `/update/rootfs.img/` folder contains the actual rootfs partition. It is usually split into 10MB chunks, and to extract it further it has to be merged into a single file before it can be extracted using `binwalk` again.
 
-## ETA REST Interface
+# ETA REST Interface
 
 The firmware provides more than just the `/user/...` interface, but they are protected via a hardcoded password. I will not post the password here because it allows local code execution (user root) via a specific endpoint on newer firmware versions.
 
-### /user/
+## /user/
 
 These are the user-accessible endpoints, as defined in the ETA interface description.
 
-### Others
+## Others
 
 The following domains are also available. These are all protected via the same username + password.
 
@@ -37,13 +37,13 @@ The `/system` domain is especially dangerous because it allows someone to upload
 
 I have reverse engineered most of them but I won't post any more details here to avoid users bricking their system.
 
-## More Infos
+# More Infos
 
 In this section I will summarize some of the finer details of the various user endpoints, which help to understand some of the various edge cases when accessing the `/user/varinfo` and `/user/var` endpoints.
 
-### Varinfo
+## Varinfo
 
-#### Possible types
+### Possible types
 
 The following sensor types can be reported by the firmware:
 
@@ -56,14 +56,14 @@ The following sensor types can be reported by the firmware:
 | `DEFAULT`   | Fallback and/or numeric data                |
 
 
-#### isWritable
+### isWritable
 
 The `varinfo` and `var` endpoints return a `isWritable` field. This can be used to determine writable endpoints.
 The data actually comes from the internal ETA CAN metadata of the node, so it should be correct. If this field is set to 0, the node should definitely be read-only.
 
 This can be used in the integration to correctly detect switches and other writable sensors.
 
-#### unit
+### unit
 
 The `unit` field which get returned by `varinfo` and `var` can have different values. The reason is that the `unit` returned by `var` contains the actual raw value, as reported by the CAN node.
 
@@ -75,9 +75,9 @@ Sometimes the unit is empty in `varinfo`, but a valid string in `var` (in all te
 
 In the integration we can use the unit from the `var` endpoint as a single source of truth, because it has always shown the correct unit, and there has never been a case where it is set to some value even if the node should be unitless.
 
-### Var
+## Var
 
-#### strValue
+### strValue
 
 The `strValue` as reported by the `var` endpoint can represent different meanings:
 
