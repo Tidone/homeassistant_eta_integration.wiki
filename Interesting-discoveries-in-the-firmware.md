@@ -3,19 +3,6 @@ On this page I want to summarize some of the discoveries I found during reverse-
 First a warning:
 **DO NOT EXPOSE YOUR ETA TERMINAL VIA PORT-FORWARDING TO THE INTERNET!** Always use a VPN tunnel to access its endpoints if you can't do it from the local network.
 
-# Firmware File
-
-You can download the ETA update file (*.eta or *.etax) on the meinEta page.
-
-This file is an unencrypted squashfs filesystem which can be extracted using `binwalk`.
-The extracted folder contains the in-RAM partition, which gets loaded and executed by uboot when a firmware update is performed.
-
-The `/sbin/init` is the initial entry point which gets loaded by uboot and performs the actual update.
-
-The update process will then copy and extract the update files to the local mtd partitions (`datafs`, `kernel`, `rootfs`).
-
-**Note:** The `/update/rootfs.img/` folder contains the actual rootfs partition. It is usually split into 10MB chunks, and to extract it further it has to be merged into a single file before it can be extracted using `binwalk` again.
-
 # ETA REST Interface
 
 The firmware provides more than just the `/user/...` interface, but they are protected via a hardcoded password. I will not post the password here because it allows local code execution (user root) via a specific endpoint on newer firmware versions.
