@@ -51,7 +51,7 @@ The following sensor types can be reported by the firmware:
 |-------------|---------------------------------------------|
 | `IEEE-954`  | Floating point data                         |
 | `TIMESLOT`  | `00:00 - 23:59`<br>or<br>`00:00 - 23:59 50` |
-| `TIMEPOINT` | doesn't seem to be used                     |
+| `TIMEPOINT` | seems to be unused                          |
 | `TEXT`      | Text or enum                                |
 | `DEFAULT`   | Fallback and/or numeric data                |
 
