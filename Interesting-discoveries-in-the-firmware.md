@@ -1,7 +1,7 @@
 On this page I want to summarize some of the discoveries I found during reverse-engineering the ETA firmware.
 
 First a warning:
-**DO NOT EXPOSE YOUR ETA TERMINAL VIE PORT-FORWARDING TO THE INTERNET!** Always use a VPN tunnel to access its endpoints if you can't do it from the local network.
+**DO NOT EXPOSE YOUR ETA TERMINAL VIA PORT-FORWARDING TO THE INTERNET!** Always use a VPN tunnel to access its endpoints if you can't do it from the local network.
 
 # Firmware File
 
