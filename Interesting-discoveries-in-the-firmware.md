@@ -77,7 +77,7 @@ In the integration we can use the unit from the `var` endpoint as a single sourc
 
 ### validValues
 
-The `validValues` as reported by the `varinfo` endpoint are not only set for writable endpoints! They are also set for enum nodes, which have the type `TEXT`. In these cases the `validValues` report all possible enum values, and their translated string representation.
+The `validValues` as reported by the `varinfo` endpoint are not only set for writable endpoints! They can also be set for enum nodes, which have the type `TEXT`. In these cases the `validValues` report all possible enum values and their translated string representation.
 
 We should only rely on these for writable nodes, because the enum representation seems to not be implemented for all firmware and/or hardware versions.
 My ETA unit for example only reports `validValues` for writable nodes, but never for enum types.
